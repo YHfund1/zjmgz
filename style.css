@@ -786,6 +786,13 @@ td.has-bar .arrow-neutral {
   padding: 5px 10px;
 }
 
+/* 合计行：加粗 + 上分隔线，不参与热力图着色 */
+.gov-nf-table tbody tr.gov-nf-total td {
+  font-weight: 700;
+  border-top: 2px solid #94a3b8;
+  background: #f8fafc;
+}
+
 /* ===== Leverage Charts ===== */
 .leverage-group .chart-container {
   height: 420px;

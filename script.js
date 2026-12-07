@@ -2203,9 +2203,10 @@ function getYearBorderWidth(year, latestYear) {
     var cols = govMonthlyNFData['\u5217'];
     var rows = govMonthlyNFData['\u884c'];
     if (!cols || !rows) return;
-    // 全局 min/max 用于热力图归一化
+    // 全局 min/max 用于热力图归一化（总行数量级远大于月度值，不参与归一化）
     var min = Infinity, max = -Infinity;
     for (var i = 0; i < rows.length; i++) {
+      if (rows[i]['\u6708\u4efd'] === '\u603b') continue;
       for (var j = 0; j < rows[i]['\u6570\u636e'].length; j++) {
         var vv = rows[i]['\u6570\u636e'][j];
         if (vv === null || vv === undefined) continue;
@@ -2220,12 +2221,17 @@ function getYearBorderWidth(year, latestYear) {
     thead.innerHTML = thtml;
     var html = '';
     for (var r = 0; r < rows.length; r++) {
-      html += '<tr><td>' + rows[r]['\u6708\u4efd'] + '</td>';
+      var isTotal = rows[r]['\u6708\u4efd'] === '\u603b';
+      html += '<tr' + (isTotal ? ' class="gov-nf-total"' : '') + '><td>' + rows[r]['\u6708\u4efd'] + '</td>';
       var vals = rows[r]['\u6570\u636e'];
       for (var k = 0; k < vals.length; k++) {
         var v = vals[k];
         if (v === null || v === undefined) {
           html += '<td class="cdnf-muted">--</td>';
+          continue;
+        }
+        if (isTotal) {
+          html += '<td>' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</td>';
           continue;
         }
         var t = (v - min) / span;
